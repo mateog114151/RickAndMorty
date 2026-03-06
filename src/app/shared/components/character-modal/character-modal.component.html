@@ -1,0 +1,59 @@
+<!-- Overlay oscuro que cubre toda la pantalla -->
+<!-- Al hacer click fuera del modal se cierra -->
+<div class="modal-overlay" (click)="onOverlayClick($event)">
+
+  <div class="modal">
+
+    <!-- Botón para cerrar el modal -->
+    <button class="modal__close" (click)="close()" aria-label="Cerrar">✕</button>
+
+    <!-- Imagen grande del personaje -->
+    <div class="modal__image-wrapper">
+      <img
+        [src]="character.image"
+        [alt]="character.name"
+        class="modal__image"
+        (error)="imgRef.src = 'assets/no-image.png'"
+        #imgRef
+      />
+    </div>
+
+    <div class="modal__content">
+
+      <!-- Nombre y badge de estado -->
+      <div class="modal__header">
+        <h2 class="modal__name">{{ character.name }}</h2>
+        <span class="modal__status" [ngClass]="'modal__status--' + character.status.toLowerCase()">
+          {{ character.status === 'Alive' ? 'Vivo' : character.status === 'Dead' ? 'Muerto' : 'Desconocido' }}
+        </span>
+      </div>
+
+      <!-- Información detallada del personaje -->
+      <!-- Cada item muestra una etiqueta y su valor -->
+      <div class="modal__info">
+        <div class="modal__info-item">
+          <span class="modal__info-label">Especie</span>
+          <span class="modal__info-value">{{ character.species }}</span>
+        </div>
+        <div class="modal__info-item">
+          <span class="modal__info-label">Género</span>
+          <span class="modal__info-value">{{ character.gender }}</span>
+        </div>
+        <div class="modal__info-item">
+          <span class="modal__info-label">Origen</span>
+          <span class="modal__info-value">{{ character.origin.name }}</span>
+        </div>
+        <div class="modal__info-item">
+          <span class="modal__info-label">Última ubicación</span>
+          <span class="modal__info-value">{{ character.location.name }}</span>
+        </div>
+        <div class="modal__info-item">
+          <span class="modal__info-label">Episodios</span>
+          <!-- .length devuelve cuántos episodios tiene el personaje -->
+          <span class="modal__info-value">{{ character.episode.length }} episodios</span>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</div>

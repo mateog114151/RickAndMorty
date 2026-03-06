@@ -1,0 +1,29 @@
+<!-- Card del personaje: al hacer click emite el evento cardClicked -->
+<div class="card" (click)="onCardClick()">
+
+  <!-- Imagen del personaje -->
+  <div class="card__image-wrapper">
+    <img
+      [src]="character.image"
+      [alt]="character.name"
+      class="card__image"
+      loading="lazy"
+      (error)="imgRef.src = 'assets/no-image.png'"
+      #imgRef
+    />
+    <!-- Badge con el estado del personaje (Alive / Dead / unknown) -->
+    <span class="card__status" [ngClass]="'card__status--' + character.status.toLowerCase()">
+      {{ character.status === 'Alive' ? 'Vivo' : character.status === 'Dead' ? 'Muerto' : 'Desconocido' }}
+    </span>
+  </div>
+
+  <!-- Información básica -->
+  <div class="card__body">
+    <h3 class="card__name">{{ character.name }}</h3>
+    <p class="card__species">{{ character.species }}</p>
+  </div>
+
+  <div class="card__footer">
+    <span class="card__details-btn">Ver detalles</span>
+  </div>
+</div>

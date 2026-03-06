@@ -1,0 +1,60 @@
+// =====================
+// Variables globales
+// =====================
+:root {
+  --color-bg: #0d0d1a;
+  --color-bg-card: #1a1a2e;
+  --color-bg-card-hover: #22223b;
+  --color-primary: #7b5ea7;
+  --color-primary-light: #a78bca;
+  --color-accent: #e8c84a;
+  --color-text: #e0e0f0;
+  --color-text-muted: #8888aa;
+  --color-border: #2e2e4a;
+  --color-modal-overlay: rgba(0, 0, 0, 0.75);
+  --border-radius: 12px;
+  --transition: all 0.3s ease;
+}
+
+// =====================
+// Reset base
+// =====================
+*, *::before, *::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html, body {
+  height: 100%;
+  background-color: var(--color-bg);
+  color: var(--color-text);
+  font-family: 'Roboto', sans-serif;
+  font-size: 16px;
+  line-height: 1.5;
+}
+
+// =====================
+// Scrollbar personalizada
+// =====================
+::-webkit-scrollbar {
+  width: 8px;
+}
+::-webkit-scrollbar-track {
+  background: var(--color-bg);
+}
+::-webkit-scrollbar-thumb {
+  background: var(--color-primary);
+  border-radius: 4px;
+}
+
+// =====================
+// Utilidades
+// =====================
+.text-accent {
+  color: var(--color-accent);
+}
+
+.text-muted {
+  color: var(--color-text-muted);
+}

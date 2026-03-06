@@ -1,0 +1,44 @@
+<div class="characters-page">
+
+  <!-- Encabezado principal de la página -->
+  <header class="characters-page__header">
+    <h1 class="characters-page__title">
+      <span class="characters-page__title-accent">Rick and Morty</span>
+      <span class="characters-page__title-sub">Personajes</span>
+    </h1>
+    <p class="characters-page__subtitle">
+      Explora los {{ characters.length }} personajes cargados
+    </p>
+  </header>
+
+  <!-- Spinner de carga: se muestra mientras loading sea true -->
+  <div class="characters-page__loading" *ngIf="loading">
+    <div class="spinner"></div>
+    <p>Cargando personajes...</p>
+  </div>
+
+  <!-- Mensaje de error: se muestra si la API falla -->
+  <div class="characters-page__error" *ngIf="error && !loading">
+    <p>⚠️ No se pudo cargar la información. Intenta de nuevo.</p>
+    <button (click)="loadCharacters()">Reintentar</button>
+  </div>
+
+  <!-- Grid de cards: se muestra cuando no hay carga ni error -->
+  <!-- *ngFor itera el array 'characters' y crea una card por cada uno -->
+  <div class="characters-grid" *ngIf="!loading && !error">
+    <app-character-card
+      *ngFor="let character of characters"
+      [character]="character"
+      (cardClicked)="openModal($event)"
+    ></app-character-card>
+  </div>
+
+  <!-- Modal: solo se renderiza si hay un personaje seleccionado -->
+  <!-- *ngIf lo muestra/oculta según selectedCharacter -->
+  <app-character-modal
+    *ngIf="selectedCharacter"
+    [character]="selectedCharacter"
+    (closed)="closeModal()"
+  ></app-character-modal>
+
+</div>

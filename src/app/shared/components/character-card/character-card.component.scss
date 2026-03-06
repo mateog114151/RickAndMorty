@@ -1,0 +1,102 @@
+.card {
+  background-color: var(--color-bg-card);
+  border: 1px solid var(--color-border);
+  border-radius: var(--border-radius);
+  overflow: hidden;
+  cursor: pointer;
+  transition: var(--transition);
+  display: flex;
+  flex-direction: column;
+
+  &:hover {
+    background-color: var(--color-bg-card-hover);
+    border-color: var(--color-primary);
+    transform: translateY(-4px);
+    box-shadow: 0 8px 24px rgba(123, 94, 167, 0.3);
+
+    .card__details-btn {
+      color: var(--color-accent);
+    }
+  }
+
+  &__image-wrapper {
+    width: 100%;
+    height: 220px;
+    overflow: hidden;
+    background-color: #111;
+    position: relative; // necesario para posicionar el badge de status
+  }
+
+  &__image {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: top;
+    transition: transform 0.4s ease;
+  }
+
+  &:hover &__image {
+    transform: scale(1.05);
+  }
+
+  // Badge de estado del personaje
+  &__status {
+    position: absolute;
+    top: 10px;
+    left: 10px;
+    padding: 3px 10px;
+    border-radius: 20px;
+    font-size: 0.72rem;
+    font-weight: 600;
+    letter-spacing: 0.5px;
+
+    // Verde para vivo
+    &--alive {
+      background: rgba(39, 174, 96, 0.85);
+      color: #fff;
+    }
+
+    // Rojo para muerto
+    &--dead {
+      background: rgba(192, 57, 43, 0.85);
+      color: #fff;
+    }
+
+    // Gris para desconocido
+    &--unknown {
+      background: rgba(100, 100, 120, 0.85);
+      color: #fff;
+    }
+  }
+
+  &__body {
+    padding: 14px 16px 8px;
+    flex: 1;
+  }
+
+  &__name {
+    font-size: 1rem;
+    font-weight: 700;
+    color: var(--color-text);
+    margin-bottom: 4px;
+    line-height: 1.3;
+  }
+
+  &__species {
+    font-size: 0.8rem;
+    color: var(--color-primary-light);
+  }
+
+  &__footer {
+    padding: 10px 16px 14px;
+    display: flex;
+    justify-content: flex-end;
+  }
+
+  &__details-btn {
+    font-size: 0.8rem;
+    color: var(--color-text-muted);
+    transition: color 0.2s;
+    font-weight: 500;
+  }
+}
